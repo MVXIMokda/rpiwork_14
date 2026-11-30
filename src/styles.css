@@ -190,6 +190,10 @@ a:focus-visible, button:focus-visible {
 .page-footer { padding: 14px 0 30px; text-align: right; font-size: .8125rem; color: var(--quiet); font-weight: 700; }
 .section-page { min-height: min(65vh, 590px); }
 .section-lead { max-width: 680px; margin: 20px 0 28px; font-size: 1.2rem; color: var(--quiet); line-height: 1.5; }
+.section-photo { max-width: 720px; margin-bottom: 28px; }
+.section-photo img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: 16px; }
+.section-photo figcaption { margin-top: 8px; font-size: .875rem; color: var(--quiet); }
+.section-photo figcaption a { text-decoration: underline; text-underline-offset: .2em; }
 .entry-grid { margin-bottom: 28px; gap: 20px; }
 .entry-grid li { padding: 20px; }
 .entry-grid h2 { font-size: 1.2rem; margin-bottom: 10px; }
