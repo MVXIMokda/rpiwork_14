@@ -31,7 +31,10 @@ function App() {
 
   return (
     <div className="shell">
-      <a className="skip" href="#main-content">К содержимому</a>
+      <a className="skip" href="#main-content" onClick={(event) => {
+        event.preventDefault();
+        content.current.focus();
+      }}>К содержимому</a>
       <Header active={section.id} />
       <main className="main" id="main-content" ref={content} tabIndex={-1}>
         {section.id === 'home' ? <Home /> : <SectionPage section={section} />}

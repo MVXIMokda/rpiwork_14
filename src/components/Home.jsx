@@ -20,6 +20,7 @@ export function Home() {
         <div className="hero-media">
           <p className="hero-kicker">Создано с вниманием</p>
           <figure className="hero-tile" data-palette={palette}>
+            <img src={`${import.meta.env.BASE_URL}images/homeware.webp`} alt="Керамический кувшин и чаша на дубовой тумбе" fetchPriority="high" />
             <span className="tile-number" aria-hidden="true">01</span>
             <figcaption>Создавайте</figcaption>
           </figure>

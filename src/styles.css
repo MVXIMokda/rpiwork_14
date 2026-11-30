@@ -100,7 +100,16 @@ a:focus-visible, button:focus-visible {
   color: var(--paper);
   box-shadow: var(--lift);
 }
-.hero-tile[data-palette='sage'] { background: #5c7259; }
+.hero-tile[data-palette='sage'] { background: #405640; }
+.hero-tile img, .hero-tile::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-tile img { object-fit: cover; object-position: 57% center; opacity: .67; }
+.hero-tile::after {
+  content: '';
+  background: linear-gradient(90deg, #23160bb0 0%, #23160b75 44%, #23160b24 100%);
+  pointer-events: none;
+}
+.hero-tile[data-palette='sage']::after { background: linear-gradient(90deg, #172d20df 0%, #26412f9e 45%, #284d2b39 100%); }
+.hero-tile > :is(span, figcaption) { position: relative; z-index: 1; }
 .tile-number { font-size: clamp(2.6rem, 3.4vw, 3.4rem); font-weight: 750; line-height: 1; }
 .hero-tile figcaption {
   font-size: clamp(1.25rem, 1.7vw, 1.7rem);
@@ -157,6 +166,7 @@ a:focus-visible, button:focus-visible {
 }
 .swatch[data-color='clay'] span { background: var(--clay); }
 .swatch:hover span { outline: 2px solid var(--clay-ink); outline-offset: 4px; }
+.swatch[aria-pressed='true'] span { outline: 1px solid var(--clay-ink); outline-offset: 4px; }
 .steps, .entry-grid {
   display: grid;
   list-style: none;
