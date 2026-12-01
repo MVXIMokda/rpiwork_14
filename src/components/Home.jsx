@@ -1,5 +1,8 @@
 import { useState } from 'react';
 
+const paletteStorageKey = 'casa:palette';
+const defaultPalette = 'clay';
+
 const palettes = [
   { id: 'sage', label: 'Шалфей' },
   { id: 'clay', label: 'Глина' },
@@ -11,8 +14,26 @@ const steps = [
   { label: 'Результат', target: 'objects' },
 ];
 
+function readPalette() {
+  try {
+    const savedPalette = localStorage.getItem(paletteStorageKey);
+    return palettes.some(({ id }) => id === savedPalette) ? savedPalette : defaultPalette;
+  } catch {
+    return defaultPalette;
+  }
+}
+
 export function Home() {
-  const [palette, setPalette] = useState('clay');
+  const [palette, setPalette] = useState(readPalette);
+
+  function choosePalette(id) {
+    setPalette(id);
+    try {
+      localStorage.setItem(paletteStorageKey, id);
+    } catch {
+      // The card still updates when browser storage is unavailable.
+    }
+  }
 
   return (
     <>
@@ -34,7 +55,7 @@ export function Home() {
               {palettes.map(({ id, label }) => (
                 <button key={id} className="swatch" type="button" data-color={id}
                   aria-label={label} aria-pressed={palette === id} title={label}
-                  onClick={() => setPalette(id)}><span aria-hidden="true" /></button>
+                  onClick={() => choosePalette(id)}><span aria-hidden="true" /></button>
               ))}
             </div>
           </div>
